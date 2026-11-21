@@ -57,3 +57,4 @@ class ContactPage(BasePage):
     def open_contact_details_card(self, phone):
         locator = (By.XPATH, f"//h3[contains(text(),'{phone}')]")
         self.click(locator)
+

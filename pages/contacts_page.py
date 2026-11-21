@@ -78,3 +78,17 @@ class ContactsPage(BasePage):
         while self.get_contact_cards_number() > 0:
             self.open_first_contact()
             self.remove_current_contact()
+
+    def contact_address_updated(self, new_address):
+        return WebDriverWait(self.driver, 10).until(
+            EC.text_to_be_present_in_element(
+                self.DETAILS_CARD, new_address
+            )
+        )
+
+    def contact_description_updated(self, new_description):
+        return WebDriverWait(self.driver, 10).until(
+            EC.text_to_be_present_in_element(
+                self.DETAILS_CARD, new_description
+            )
+        )
